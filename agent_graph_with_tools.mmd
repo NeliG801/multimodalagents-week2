@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+flowchart TD
+    subgraph flow["ReAct flow"]
+        __start__([Start])
+        reasoner(reasoner)
+        tool_node(tool_node)
+        __end__([End])
+        __start__ --> reasoner
+        reasoner -->|"tool_calls"| tool_node
+        reasoner -->|"final_answer"| __end__
+        tool_node --> reasoner
+    end
+
+    tool_node -.->|"invokes"| tools_sub
+    subgraph tools_sub["Tools"]
+        tavily_search[tavily_search]
+        get_todays_events[get_todays_events]
+        get_current_date[get_current_date]
+        lookup_attendee_info[lookup_attendee_info]
+    end
+
+    classDef default fill:#f2f0ff
+    classDef first fill-opacity:0
+    classDef last fill:#bfb6fc
